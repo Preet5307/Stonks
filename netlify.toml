@@ -1,0 +1,21 @@
+[build]
+  base    = "frontend"
+  command = "npm install && npm run build"
+  publish = "frontend/dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Proxy /api/* to the FastAPI backend on Render
+# Set VITE_API_URL in Netlify → Site Settings → Environment Variables
+[[redirects]]
+  from   = "/api/*"
+  to     = ":VITE_API_URL/api/:splat"
+  status = 200
+  force  = true
+
+# React Router — send all other routes to index.html
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
